@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedicDosth | Care Dashboard</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="application-name" content="MedicDosth">
+    <meta name="apple-mobile-web-app-title" content="MedicDosth">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #f8fafc 0%, #f1f5f9 40%, #eef2f7 100%);
+            color: #0f172a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: #ffffff;
+            padding: 1.2rem 1.8rem;
+            border-radius: 18px;
+            margin-bottom: 1.6rem;
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        nav h1 {
+            color: #0f172a;
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            background: #eaffd0;
+            padding: 0.35rem;
+            border-radius: 999px;
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            padding: 0.5rem 1.1rem;
+            cursor: pointer;
+            border-radius: 999px;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 0.95rem;
+        }
+
+        nav button:hover {
+            background: #79ff2d;
+            color: #0b1220;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            background: #ffffff;
+            padding: 2.2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .section.active {
+            display: block;
+            animation: slideIn 0.3s ease-in;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #0f172a;
+            margin-bottom: 1.2rem;
+            font-size: 2.1rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        /* Search Form */
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-form input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .search-form button {
+            padding: 12px 30px;
+            background: #79ff2d;
+            color: #0b1220;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .search-form button:hover {
+            background: #64e61f;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 18px rgba(121, 255, 45, 0.35);
+        }
+
+        /* Results Display */
+        .results {
+            margin-top: 2rem;
+        }
+
+        .result-card {
+            background: #f8fafc;
+            padding: 1.6rem;
+            border-radius: 14px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .result-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 30px rgba(15, 23, 42, 0.12);
+        }
+
+        .medicine-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .medicine-name {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .confidence-badge {
+            background: #0f172a;
+            color: #79ff2d;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .medicine-section {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .medicine-section-title {
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .medicine-section-content {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .badge {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+        }
+
+        .warning-badge {
+            background: #ff6b6b;
+        }
+
+        .info-badge {
+            background: #22c55e;
+        }
+
+        .success-badge {
+            background: #16a34a;
+        }
+
+        .inline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .inline-grid input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .inline-grid input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .small-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 0.8rem;
+        }
+
+        .small-actions button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #e2e8f0;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .small-actions button.delete {
+            background: #ff6b6b;
+        }
+
+        .status-switch {
+            display: inline-flex;
+            border: 1px solid #d0d5dd;
+            border-radius: 999px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .status-switch button {
+            border: none;
+            background: transparent;
+            color: #444;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .status-switch button.active-taken {
+            background: #2e7d32;
+            color: #fff;
+        }
+
+        .status-switch button.active-not-taken {
+            background: #d84315;
+            color: #fff;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 20px;
+            margin-top: 2rem;
+            color: #cbd5f5;
+        }
+
+        .disclaimer {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            border-left: 5px solid #79ff2d;
+            color: #0f172a;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+
+            nav ul {
+                width: 100%;
+                justify-content: space-around;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .section {
+                padding: 1rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .medicine-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav>
+            <h1>MedicDosth Care</h1>
+            <ul>
+                <li><button onclick="showSection('search')"><i class="fas fa-search"></i> Search</button></li>
+                <li><button onclick="showSection('recommend')"><i class="fas fa-lightbulb"></i> Recommend</button></li>
+                <li><button onclick="showSection('compatibility')"><i class="fas fa-check-circle"></i> Compatibility</button></li>
+                <li><button onclick="showSection('reminders')"><i class="fas fa-bell"></i> Reminders</button></li>
+                <li><button onclick="showSection('about')"><i class="fas fa-info-circle"></i> About</button></li>
+            </ul>
+        </nav>
+
+        <!-- Search Section -->
+        <div id="search" class="section active">
+            <h2><i class="fas fa-search"></i> Find Your Medicine</h2>
+            <div class="disclaimer">
+                <i class="fas fa-exclamation-triangle"></i> <strong>Disclaimer:</strong> This is for informational purposes only. Always consult a healthcare provider.
+            </div>
+            
+            <div class="search-form">
+                <input type="text" id="searchInput" placeholder="Enter medicine name (e.g., Aspirin, Ibuprofen)...">
+                <button onclick="searchMedicine()"><i class="fas fa-search"></i> Search</button>
+            </div>
+
+            <div class="loading" id="searchLoading">
+                <div class="spinner"></div>
+                <p>Searching...</p>
+            </div>
+
+            <div class="results" id="searchResults"></div>
+        </div>
+
+        <!-- Recommend Section -->
+        <div id="recommend" class="section">
+            <h2><i class="fas fa-lightbulb"></i> Smart Recommendations</h2>
+            <div class="disclaimer">
+                <i class="fas fa-exclamation-triangle"></i> <strong>Disclaimer:</strong> AI recommendations are suggestions only. Consult a healthcare provider before taking any medicine.
+            </div>
+
+            <div class="search-form">
+                <input type="text" id="symptomsInput" placeholder="Describe your symptoms (e.g., headache, fever, cough)...">
+                <button onclick="recommendMedicines()"><i class="fas fa-lightbulb"></i> Get Recommendations</button>
+            </div>
+
+            <div class="loading" id="recommendLoading">
+                <div class="spinner"></div>
+                <p>Getting recommendations...</p>
+            </div>
+
+            <div class="results" id="recommendResults"></div>
+        </div>
+
+        <!-- Compatibility Section -->
+        <div id="compatibility" class="section">
+            <h2><i class="fas fa-check-circle"></i> Safety Compatibility Check</h2>
+            <div class="disclaimer">
+                <i class="fas fa-exclamation-triangle"></i> <strong>Disclaimer:</strong> Always consult a pharmacist for serious interactions.
+            </div>
+
+            <div class="search-form">
+                <input type="text" id="medicine1Input" placeholder="First medicine name...">
+                <input type="text" id="medicine2Input" placeholder="Second medicine name...">
+                <button onclick="checkCompatibility()"><i class="fas fa-check-circle"></i> Check</button>
+            </div>
+
+            <div class="loading" id="compatibilityLoading">
+                <div class="spinner"></div>
+                <p>Checking compatibility...</p>
+            </div>
+
+            <div class="results" id="compatibilityResults"></div>
+        </div>
+
+        <!-- Reminders Section -->
+        <div id="reminders" class="section">
+            <h2><i class="fas fa-bell"></i> Care Reminders</h2>
+            <div class="disclaimer">
+                <i class="fas fa-exclamation-triangle"></i> Alarm will ring at scheduled time. If not marked as taken, a missed-dose email is sent to the caretaker after 15 minutes.
+            </div>
+
+            <h3 style="margin-bottom: 0.8rem;">Add Reminder</h3>
+            <div class="inline-grid">
+                <input type="text" id="reminderMedicineName" placeholder="Medicine name (example: Metformin)">
+                <input type="time" id="reminderTime">
+            </div>
+            <div class="small-actions">
+                <button onclick="addReminder()"><i class="fas fa-plus"></i> Add Reminder</button>
+            </div>
+
+            <h3 style="margin-top: 1.8rem; margin-bottom: 0.8rem;">Caretaker Contact</h3>
+            <div class="inline-grid">
+                <input type="text" id="caretakerName" placeholder="Caretaker name">
+                <input type="email" id="caretakerEmail" placeholder="Caretaker email">
+                <input type="text" id="caretakerPhone" placeholder="Caretaker phone">
+            </div>
+            <p style="color: #777; margin-top: 0.4rem;">Caretaker email is required to send missed-dose alerts.</p>
+            <div class="small-actions">
+                <button onclick="saveCaretaker()"><i class="fas fa-save"></i> Save Contact</button>
+                <button onclick="sendTestEmail()"><i class="fas fa-paper-plane"></i> Send Test Email</button>
+                <button onclick="checkMissedNow()"><i class="fas fa-bell"></i> Check Missed Now</button>
+            </div>
+
+            <div class="results" id="reminderResults"></div>
+            <div class="results" id="notificationStatus" style="margin-top: 1rem;"></div>
+        </div>
+
+        <!-- About Section -->
+        <div id="about" class="section">
+            <h2><i class="fas fa-info-circle"></i> About MedicDosth Care</h2>
+            <div class="medicine-section">
+                <h3><i class="fas fa-database"></i> Data Source</h3>
+                <p>MedicDosth uses <strong>FDA OpenAPI</strong> with <strong>25,000+ medicines</strong> in its database.</p>
+            </div>
+            <div class="medicine-section">
+                <h3><i class="fas fa-brain"></i> AI Technology</h3>
+                <p>Powered by advanced machine learning and natural language processing.</p>
+            </div>
+            <div class="disclaimer">
+                <h3><i class="fas fa-legal"></i> Legal Disclaimer</h3>
+                <p>This application is for educational and informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Always consult with a qualified healthcare provider before making medical decisions.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 MedicDosth Care. All rights reserved. For medical emergencies, call emergency services.</p>
+    </footer>
+
+    <script src="app-config.js"></script>
+    <script>
+        let audioContext = null;
+        const recentlyAlerted = new Set();
+        const activeAlarmIntervals = new Map();
+
+        function getApiBaseUrl() {
+            const raw = window.APP_CONFIG && typeof window.APP_CONFIG.apiBaseUrl === 'string' ? window.APP_CONFIG.apiBaseUrl : '';
+            return raw.trim().replace(/\/+$/, '');
+        }
+
+        function toApiUrl(url) {
+            const base = getApiBaseUrl();
+            if (!base) return url;
+            if (typeof url !== 'string') return url;
+            if (!url.startsWith('/')) return url;
+            return `${base}${url}`;
+        }
+
+        function getLocalNotificationsPlugin() {
+            try {
+                const cap = window.Capacitor;
+                const plugins = cap && cap.Plugins ? cap.Plugins : null;
+                return plugins && plugins.LocalNotifications ? plugins.LocalNotifications : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function notificationIdFromReminderId(reminderId) {
+            // Capacitor LocalNotifications requires a numeric id.
+            const text = String(reminderId || '');
+            let hash = 0;
+            for (let i = 0; i < text.length; i++) {
+                hash = ((hash << 5) - hash) + text.charCodeAt(i);
+                hash |= 0;
+            }
+            return Math.abs(hash) || 1;
+        }
+
+        async function ensureReminderNotification(reminder) {
+            const LocalNotifications = getLocalNotificationsPlugin();
+            if (!LocalNotifications) return;
+
+            const [hourStr, minuteStr] = String(reminder.time || '').split(':');
+            const hour = Number(hourStr);
+            const minute = Number(minuteStr);
+            if (!Number.isFinite(hour) || !Number.isFinite(minute)) return;
+
+            try {
+                const perm = await LocalNotifications.checkPermissions();
+                if (perm && perm.display !== 'granted') {
+                    await LocalNotifications.requestPermissions();
+                }
+            } catch (_) {
+                // Ignore permission check failures; schedule may still work.
+            }
+
+            try {
+                await LocalNotifications.schedule({
+                    notifications: [
+                        {
+                            id: notificationIdFromReminderId(reminder.id),
+                            title: 'Medicine Reminder',
+                            body: `Time to take ${reminder.medicineName} (${reminder.time})`,
+                            schedule: {
+                                on: { hour, minute },
+                                repeats: true,
+                                allowWhileIdle: true
+                            }
+                        }
+                    ]
+                });
+            } catch (_) {
+                // Non-fatal: the web alarm + browser alert still work when the app is open.
+            }
+        }
+
+        async function cancelReminderNotification(reminderId) {
+            const LocalNotifications = getLocalNotificationsPlugin();
+            if (!LocalNotifications) return;
+            try {
+                await LocalNotifications.cancel({ notifications: [{ id: notificationIdFromReminderId(reminderId) }] });
+            } catch (_) {
+                // Ignore
+            }
+        }
+
+        async function apiJson(url, options) {
+            if (location.protocol === 'file:') {
+                throw new Error('Reminders need the server running. Start with: npm start (then open http://localhost:3000).');
+            }
+
+            let response;
+            try {
+                response = await fetch(toApiUrl(url), options);
+            } catch (error) {
+                const base = getApiBaseUrl();
+                if (base) {
+                    throw new Error(`Cannot reach the server at ${base}. Check apiBaseUrl in app-config.js.`);
+                }
+                throw new Error('Cannot reach the server. Start it with: npm start (then open http://localhost:3000).');
+            }
+
+            const text = await response.text();
+            let data = null;
+            try {
+                data = text ? JSON.parse(text) : null;
+            } catch (_) {
+                data = null;
+            }
+
+            if (!response.ok) {
+                throw new Error(data?.error || `Request failed (${response.status})`);
+            }
+
+            return data;
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        async function searchMedicine() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) {
+                alert('Please enter a medicine name');
+                return;
+            }
+
+            showLoading('searchLoading', true);
+            clearResults('searchResults');
+
+            try {
+                const response = await fetch('/api/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query })
+                });
+
+                const data = await response.json();
+                displaySearchResults(data);
+            } catch (error) {
+                alert('Search failed: ' + error.message);
+            } finally {
+                showLoading('searchLoading', false);
+            }
+        }
+
+        async function recommendMedicines() {
+            const symptoms = document.getElementById('symptomsInput').value.trim();
+            if (!symptoms) {
+                alert('Please describe your symptoms');
+                return;
+            }
+
+            showLoading('recommendLoading', true);
+            clearResults('recommendResults');
+
+            try {
+                const response = await fetch('/api/recommend', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ symptoms })
+                });
+
+                const data = await response.json();
+                displayRecommendations(data);
+            } catch (error) {
+                alert('Recommendation failed: ' + error.message);
+            } finally {
+                showLoading('recommendLoading', false);
+            }
+        }
+
+        async function checkCompatibility() {
+            const medicine1 = document.getElementById('medicine1Input').value.trim();
+            const medicine2 = document.getElementById('medicine2Input').value.trim();
+
+            if (!medicine1 || !medicine2) {
+                alert('Please enter both medicine names');
+                return;
+            }
+
+            showLoading('compatibilityLoading', true);
+            clearResults('compatibilityResults');
+
+            try {
+                const response = await fetch('/api/check-compatibility', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ medicine1, medicine2 })
+                });
+
+                const data = await response.json();
+                displayCompatibility(data);
+            } catch (error) {
+                alert('Compatibility check failed: ' + error.message);
+            } finally {
+                showLoading('compatibilityLoading', false);
+            }
+        }
+
+        function displaySearchResults(data) {
+            const container = document.getElementById('searchResults');
+            
+            if (!data.results || data.results.length === 0) {
+                container.innerHTML = '<p style="color: #999;">No medicines found. Try a different search term.</p>';
+                return;
+            }
+
+            let html = `<h3>Found ${data.total} medicine(s)</h3>`;
+            
+            data.results.forEach((medicine, idx) => {
+                html += `
+                    <div class="result-card">
+                        <div class="medicine-header">
+                            <div>
+                                <div class="medicine-name">${idx + 1}. ${medicine.brand_names?.[0] || 'Unknown'}</div>
+                                <div style="color: #666; font-size: 0.9rem; margin-top: 0.3rem;">
+                                    <i class="fas fa-flask"></i> Generic: ${medicine.generic_names?.[0] || 'N/A'}
+                                </div>
+                            </div>
+                        </div>
+
+                        ${medicine.active_ingredients?.length > 0 ? `
+                            <div class="medicine-section">
+                                <div class="medicine-section-title"><i class="fas fa-vial"></i> Active Ingredients</div>
+                                <div class="badge-list">
+                                    ${medicine.active_ingredients.slice(0, 5).map(ing => `<span class="badge info-badge">${ing}</span>`).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        ${medicine.indications?.length > 0 ? `
+                            <div class="medicine-section">
+                                <div class="medicine-section-title"><i class="fas fa-heartbeat"></i> Indications</div>
+                                <div class="medicine-section-content">${medicine.indications[0]?.substring(0, 200)}...</div>
+                            </div>
+                        ` : ''}
+
+                        ${medicine.dosage_form?.length > 0 ? `
+                            <div class="medicine-section">
+                                <div class="medicine-section-title"><i class="fas fa-pills"></i> Dosage Form</div>
+                                <div class="badge-list">
+                                    ${medicine.dosage_form.map(form => `<span class="badge">${form}</span>`).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        ${medicine.manufacturer?.length > 0 ? `
+                            <div class="medicine-section">
+                                <div class="medicine-section-title"><i class="fas fa-industry"></i> Manufacturer</div>
+                                <div class="medicine-section-content">${medicine.manufacturer.join(', ')}</div>
+                            </div>
+                        ` : ''}
+
+                        ${medicine.warnings?.length > 0 ? `
+                            <div class="medicine-section" style="background: #fff3cd;">
+                                <div class="medicine-section-title warning-badge"><i class="fas fa-exclamation-triangle"></i> Warnings</div>
+                                <div class="medicine-section-content">${medicine.warnings[0]?.substring(0, 150)}...</div>
+                            </div>
+                        ` : ''}
+
+                        ${medicine.adverse_reactions?.length > 0 ? `
+                            <div class="medicine-section">
+                                <div class="medicine-section-title"><i class="fas fa-biohazard"></i> Adverse Reactions</div>
+                                <div class="medicine-section-content">${medicine.adverse_reactions[0]?.substring(0, 150)}...</div>
+                            </div>
+                        ` : ''}
+
+                        ${medicine.contraindications?.length > 0 ? `
+                            <div class="medicine-section">
+                                <div class="medicine-section-title"><i class="fas fa-ban"></i> Contraindications</div>
+                                <div class="medicine-section-content">${medicine.contraindications[0]?.substring(0, 150)}...</div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function displayRecommendations(data) {
+            const container = document.getElementById('recommendResults');
+            
+            if (!data.recommendations || data.recommendations.length === 0) {
+                container.innerHTML = '<p style="color: #999;">No recommendations found. Please try different symptoms or consult a healthcare provider.</p>';
+                return;
+            }
+
+            let html = `<h3>Recommended Medicines for "${data.symptoms}"</h3>`;
+            
+            data.recommendations.forEach((medicine, idx) => {
+                html += `
+                    <div class="result-card">
+                        <div class="medicine-header">
+                            <div>
+                                <div class="medicine-name">${idx + 1}. ${medicine.medicine}</div>
+                            </div>
+                            <span class="confidence-badge">⭐ ${Math.round(medicine.confidence || 85)}% Confidence</span>
+                        </div>
+
+                        ${medicine.generic_names?.length > 0 ? `
+                            <div class="medicine-section">
+                                <div class="medicine-section-title"><i class="fas fa-flask"></i> Generic Names</div>
+                                <div class="badge-list">
+                                    ${medicine.generic_names.slice(0, 3).map(name => `<span class="badge info-badge">${name}</span>`).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        ${medicine.indications?.length > 0 ? `
+                            <div class="medicine-section">
+                                <div class="medicine-section-title"><i class="fas fa-heartbeat"></i> Indications</div>
+                                <div class="medicine-section-content">${medicine.indications[0]?.substring(0, 200)}</div>
+                            </div>
+                        ` : ''}
+
+                        ${medicine.dosage?.length > 0 ? `
+                            <div class="medicine-section">
+                                <div class="medicine-section-title"><i class="fas fa-prescription-bottle"></i> Dosage Info</div>
+                                <div class="medicine-section-content">${medicine.dosage[0]?.substring(0, 150)}...</div>
+                            </div>
+                        ` : ''}
+
+                        ${medicine.warnings?.length > 0 ? `
+                            <div class="medicine-section" style="background: #fff3cd;">
+                                <div class="medicine-section-title warning-badge"><i class="fas fa-exclamation-triangle"></i> Warnings</div>
+                                <div class="medicine-section-content">${medicine.warnings[0]?.substring(0, 150)}...</div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function displayCompatibility(data) {
+            const container = document.getElementById('compatibilityResults');
+            
+            let html = `
+                <div class="result-card">
+                    <div class="medicine-header">
+                        <div>
+                            <div class="medicine-name">${data.medicine1} + ${data.medicine2}</div>
+                        </div>
+                        <span class="confidence-badge" style="background: ${data.compatibility?.safe ? '#4caf50' : '#ff6b6b'};">
+                            ${data.compatibility?.safe ? '✓ SAFE' : '⚠ WARNING'}
+                        </span>
+                    </div>
+
+                    <div class="medicine-section">
+                        <div class="medicine-section-title"><i class="fas fa-shield-alt"></i> Safety Status</div>
+                        <div class="medicine-section-content">
+                            ${data.compatibility?.safe ? '✓ These medicines appear to be compatible.' : '⚠ Potential interactions detected.'}
+                        </div>
+                    </div>
+
+                    <div class="medicine-section">
+                        <div class="medicine-section-title"><i class="fas fa-comment"></i> Recommendation</div>
+                        <div class="medicine-section-content">${data.compatibility?.recommendation || 'Please consult a healthcare provider.'}</div>
+                    </div>
+
+                    ${data.compatibility?.warnings && data.compatibility.warnings.length > 0 ? `
+                        <div class="medicine-section" style="background: #fff3cd;">
+                            <div class="medicine-section-title warning-badge"><i class="fas fa-exclamation-triangle"></i> Warnings</div>
+                            <ul style="margin-left: 1.5rem; color: #666;">
+                                ${data.compatibility.warnings.map(w => `<li>${w.substring(0, 150)}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function showLoading(id, show) {
+            document.getElementById(id).classList.toggle('active', show);
+        }
+
+        function clearResults(id) {
+            document.getElementById(id).innerHTML = '';
+        }
+
+        async function addReminder() {
+            const medicineName = document.getElementById('reminderMedicineName').value.trim();
+            const time = document.getElementById('reminderTime').value;
+
+            if (!medicineName || !time) {
+                alert('Please enter medicine name and time.');
+                return;
+            }
+
+            try {
+                const data = await apiJson('/api/reminders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ medicineName, time })
+                });
+
+                document.getElementById('reminderMedicineName').value = '';
+                document.getElementById('reminderTime').value = '';
+                if (data && data.reminder) {
+                    await ensureReminderNotification(data.reminder);
+                }
+                await loadReminders();
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        async function loadReminders() {
+            const container = document.getElementById('reminderResults');
+            try {
+                const [remindersData, caretakerData, notificationData] = await Promise.all([
+                    apiJson('/api/reminders'),
+                    apiJson('/api/caretaker'),
+                    apiJson('/api/notifications/last')
+                ]);
+                const reminders = remindersData.reminders || [];
+
+                if (caretakerData.caretaker) {
+                    document.getElementById('caretakerName').value = caretakerData.caretaker.name || '';
+                    document.getElementById('caretakerEmail').value = caretakerData.caretaker.email || '';
+                    document.getElementById('caretakerPhone').value = caretakerData.caretaker.phone || '';
+                }
+                renderLastNotificationStatus(notificationData && notificationData.notification);
+
+                if (reminders.length === 0) {
+                    container.innerHTML = '<p style="color: #777;">No reminders yet. Add your first medicine schedule above.</p>';
+                    return;
+                }
+
+                container.innerHTML = reminders.map((item) => `
+                    <div class="result-card">
+                        <div class="medicine-header">
+                            <div>
+                                <div class="medicine-name">${item.medicineName}</div>
+                                <div style="color: #666;">Time: ${item.time}</div>
+                                <div style="color: #666;">Last taken: ${item.lastTakenAt ? new Date(item.lastTakenAt).toLocaleString() : 'Not marked today'}</div>
+                                <div style="color: #666;">Status: ${isTakenToday(item) ? 'Taken' : 'Not Taken'}</div>
+                            </div>
+                        </div>
+                        <div class="small-actions">
+                            <div class="status-switch">
+                                <button class="${isTakenToday(item) ? 'active-taken' : ''}" onclick="markTaken('${item.id}')">
+                                    <i class="fas fa-check"></i> Taken
+                                </button>
+                                <button class="${!isTakenToday(item) ? 'active-not-taken' : ''}" onclick="markNotTaken('${item.id}')">
+                                    <i class="fas fa-times"></i> Not Taken
+                                </button>
+                            </div>
+                            <button class="delete" onclick="deleteReminder('${item.id}')"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                const activeIds = new Set(reminders.map((item) => item.id));
+                reminders.forEach((item) => {
+                    if (isTakenToday(item)) {
+                        stopReminderAlarm(item.id);
+                    }
+                });
+                for (const reminderId of activeAlarmIntervals.keys()) {
+                    if (!activeIds.has(reminderId)) {
+                        stopReminderAlarm(reminderId);
+                    }
+                }
+            } catch (error) {
+                container.innerHTML = `<p style="color: #ff6b6b;">Failed to load reminders: ${error.message}</p>`;
+            }
+        }
+
+        async function markTaken(reminderId) {
+            try {
+                await apiJson('/api/reminders/taken', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ reminderId })
+                });
+                stopReminderAlarm(reminderId);
+                await loadReminders();
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        async function markNotTaken(reminderId) {
+            try {
+                await apiJson('/api/reminders/not-taken', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ reminderId })
+                });
+                await loadReminders();
+                await pollDueReminders();
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        async function deleteReminder(reminderId) {
+            if (!confirm('Delete this reminder?')) return;
+            try {
+                await apiJson(`/api/reminders/${reminderId}`, { method: 'DELETE' });
+                await cancelReminderNotification(reminderId);
+                stopReminderAlarm(reminderId);
+                await loadReminders();
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        async function saveCaretaker() {
+            const name = document.getElementById('caretakerName').value.trim();
+            const email = document.getElementById('caretakerEmail').value.trim();
+            const phone = document.getElementById('caretakerPhone').value.trim();
+
+            if (!name) {
+                alert('Caretaker name is required');
+                return;
+            }
+
+            if (!email) {
+                alert('Caretaker email is required for missed-dose alerts');
+                return;
+            }
+
+            try {
+                await apiJson('/api/caretaker', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone })
+                });
+                alert('Caretaker saved successfully');
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        async function checkMissedNow() {
+            try {
+                const data = await apiJson('/api/caretaker/check-missed', { method: 'POST' });
+                alert(data.message);
+                await loadReminders();
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        async function sendTestEmail() {
+            try {
+                const data = await apiJson('/api/caretaker/test-email', { method: 'POST' });
+                alert(data.message || 'Test email request sent');
+                await loadReminders();
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        function renderLastNotificationStatus(notification) {
+            const container = document.getElementById('notificationStatus');
+            if (!container) return;
+
+            if (!notification) {
+                container.innerHTML = '<p style="color: #777;">No notifications sent yet.</p>';
+                return;
+            }
+
+            const when = notification.detectedAt ? new Date(notification.detectedAt).toLocaleString() : 'Unknown time';
+            const title = notification.type === 'test' ? 'Test Email' : 'Missed Dose Alert';
+            const channels = Array.isArray(notification.channels) ? notification.channels : [];
+            const channelBadges = channels.length
+                ? channels.map((channel) => {
+                    const label = `${channel.channel.toUpperCase()}: ${channel.status}`;
+                    const badgeClass = channel.status === 'sent' ? 'success-badge' : (channel.status === 'failed' ? 'warning-badge' : 'info-badge');
+                    return `<span class="badge ${badgeClass}">${label}</span>`;
+                }).join('')
+                : '<span class="badge info-badge">No channels</span>';
+
+            container.innerHTML = `
+                <div class="result-card">
+                    <div class="medicine-header">
+                        <div>
+                            <div class="medicine-name">Last Notification</div>
+                            <div style="color: #666;">Type: ${title}</div>
+                            <div style="color: #666;">Time: ${when}</div>
+                            ${notification.medicineName ? `<div style="color: #666;">Medicine: ${notification.medicineName}</div>` : ''}
+                            ${notification.scheduledTime ? `<div style="color: #666;">Scheduled: ${notification.scheduledTime}</div>` : ''}
+                        </div>
+                    </div>
+                    <div class="medicine-section">
+                        <div class="medicine-section-title"><i class="fas fa-envelope"></i> Delivery Status</div>
+                        <div class="badge-list">${channelBadges}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function pollDueReminders() {
+            try {
+                const data = await apiJson('/api/reminders/due');
+                const due = data.due || [];
+
+                due.forEach((item) => {
+                    const key = `${item.id}:${new Date().toDateString()}:${item.time}:${item.nextAlarmAt || 'none'}`;
+                    if (recentlyAlerted.has(key)) return;
+                    recentlyAlerted.add(key);
+                    triggerReminderAlarm(item);
+                });
+            } catch (error) {
+                console.warn('Reminder polling failed:', error.message);
+            }
+        }
+
+        function triggerReminderAlarm(item) {
+            const reminderId = item.id;
+            if (activeAlarmIntervals.has(reminderId)) {
+                return;
+            }
+
+            ringAlarm();
+            showBrowserAlert(item);
+
+            const intervalId = setInterval(() => {
+                ringAlarm();
+                showBrowserAlert(item);
+            }, 5 * 60 * 1000);
+
+            activeAlarmIntervals.set(reminderId, intervalId);
+        }
+
+        function stopReminderAlarm(reminderId) {
+            const intervalId = activeAlarmIntervals.get(reminderId);
+            if (intervalId) {
+                clearInterval(intervalId);
+                activeAlarmIntervals.delete(reminderId);
+            }
+        }
+
+        function isTakenToday(item) {
+            if (!item || !item.lastTakenDate) return false;
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const todayKey = `${year}-${month}-${day}`;
+            return item.lastTakenDate === todayKey;
+        }
+
+        function ringAlarm() {
+            if (!audioContext) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (!Ctx) return;
+                audioContext = new Ctx();
+            }
+
+            const chime = (delay, duration, freqs) => {
+                const startAt = audioContext.currentTime + delay;
+                const gain = audioContext.createGain();
+                gain.gain.setValueAtTime(0.0001, startAt);
+                gain.gain.exponentialRampToValueAtTime(0.18, startAt + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+                gain.connect(audioContext.destination);
+
+                freqs.forEach((freq) => {
+                    const oscillator = audioContext.createOscillator();
+                    oscillator.type = 'sine';
+                    oscillator.frequency.value = freq;
+                    oscillator.connect(gain);
+                    oscillator.start(startAt);
+                    oscillator.stop(startAt + duration);
+                });
+            };
+
+            chime(0, 0.35, [523.25, 659.25]); // C5 + E5
+            chime(0.45, 0.35, [587.33, 698.46]); // D5 + F5
+            chime(0.9, 0.4, [659.25, 783.99]); // E5 + G5
+        }
+
+        function showBrowserAlert(item) {
+            const body = `Time to take ${item.medicineName} (${item.time})`;
+            if ('Notification' in window) {
+                if (Notification.permission === 'granted') {
+                    new Notification('Medicine Reminder', { body });
+                } else if (Notification.permission !== 'denied') {
+                    Notification.requestPermission().then((permission) => {
+                        if (permission === 'granted') {
+                            new Notification('Medicine Reminder', { body });
+                        }
+                    });
+                }
+            }
+            alert(body);
+        }
+
+        // Enter key support
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('searchInput').addEventListener('keypress', e => {
+                if (e.key === 'Enter') searchMedicine();
+            });
+            document.getElementById('symptomsInput').addEventListener('keypress', e => {
+                if (e.key === 'Enter') recommendMedicines();
+            });
+            loadReminders();
+            pollDueReminders();
+            setInterval(pollDueReminders, 30000);
+        });
+    </script>
+</body>
+</html>

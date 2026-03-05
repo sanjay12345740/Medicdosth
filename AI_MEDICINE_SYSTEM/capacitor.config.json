@@ -1,0 +1,6 @@
+{
+  "appId": "com.medicai.pro",
+  "appName": "MedicDosth",
+  "webDir": "frontend/public",
+  "bundledWebRuntime": false
+}

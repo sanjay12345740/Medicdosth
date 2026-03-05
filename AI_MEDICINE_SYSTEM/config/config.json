@@ -1,0 +1,71 @@
+{
+  "app": {
+    "name": "MedicDosth",
+    "version": "1.0.0",
+    "description": "Advanced AI-Powered Medicine Recommendation System",
+    "author": "MedicDosth Development Team",
+    "license": "Educational"
+  },
+  "server": {
+    "port": 3000,
+    "host": "localhost",
+    "environment": "development",
+    "api_base": "http://localhost:3000/api"
+  },
+  "database": {
+    "type": "in-memory",
+    "note": "Can be extended to MongoDB, PostgreSQL, etc."
+  },
+  "api": {
+    "openfda": {
+      "base_url": "https://api.fda.gov/drug/label.json",
+      "rate_limit": "120 requests/minute",
+      "timeout": 10000,
+      "retries": 3
+    }
+  },
+  "features": {
+    "search": {
+      "enabled": true,
+      "max_results": 100,
+      "timeout": 10000
+    },
+    "recommendations": {
+      "enabled": true,
+      "max_suggestions": 10,
+      "min_confidence": 30
+    },
+    "compatibility": {
+      "enabled": true,
+      "interaction_check": true
+    },
+    "machine_learning": {
+      "enabled": true,
+      "model_type": "symptom-based",
+      "auto_train": false
+    }
+  },
+  "ui": {
+    "theme": "professional",
+    "responsive": true,
+    "dark_mode": false,
+    "animations": true,
+    "colors": {
+      "primary": "#2563eb",
+      "secondary": "#1e40af",
+      "success": "#16a34a",
+      "warning": "#ea580c",
+      "danger": "#dc2626"
+    }
+  },
+  "security": {
+    "cors_enabled": true,
+    "session_secret": "medicine-recommendation-secret",
+    "rate_limiting": false,
+    "https": false
+  },
+  "logging": {
+    "console": true,
+    "level": "info"
+  }
+}

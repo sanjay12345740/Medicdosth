@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedicDosth Care | Login</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Manrope', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #f8fafc 0%, #f1f5f9 40%, #eef2f7 100%);
+            display: grid;
+            place-items: center;
+            color: #0f172a;
+        }
+
+        .shell {
+            width: min(980px, 94vw);
+            background: #ffffff;
+            border-radius: 22px;
+            box-shadow: 0 28px 60px rgba(15, 23, 42, 0.12);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            min-height: 540px;
+        }
+
+        .left {
+            position: relative;
+            padding: 42px;
+            background: #0f172a;
+            color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .left::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: rgba(121, 255, 45, 0.18);
+            right: -170px;
+            top: 35px;
+        }
+
+        .left h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .left .tagline {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: rgba(226, 232, 240, 0.85);
+        }
+
+        .device {
+            margin-top: 30px;
+            background: rgba(121, 255, 45, 0.12);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            backdrop-filter: blur(6px);
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            background: #f8fafc;
+            padding: 10px;
+            display: grid;
+            place-items: center;
+            margin-top: 16px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .device .icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: rgba(121, 255, 45, 0.25);
+            display: grid;
+            place-items: center;
+            font-size: 1.35rem;
+            color: #79ff2d;
+            line-height: 1;
+        }
+
+        .device .lines span {
+            display: block;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(226, 232, 240, 0.6);
+            margin-bottom: 8px;
+            width: 100%;
+        }
+
+        .device .lines span:last-child {
+            width: 60%;
+            margin-bottom: 0;
+        }
+
+        .left footer {
+            display: grid;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: rgba(226, 232, 240, 0.85);
+        }
+
+        .left footer .intro {
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .left footer .wave {
+            display: inline-flex;
+            gap: 1px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #79ff2d;
+        }
+
+        .left footer .wave span {
+            display: inline-block;
+            animation: wave 1.6s ease-in-out infinite;
+            animation-delay: calc(var(--i) * 0.06s);
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .right {
+            padding: 48px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .right h2 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            text-align: center;
+            color: #0f172a;
+            letter-spacing: 0.08em;
+        }
+
+        .right p {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-top: -6px;
+        }
+
+        .field {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+
+        .field input {
+            border: none;
+            outline: none;
+            background: transparent;
+            flex: 1;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+
+        .field span {
+            color: #0f172a;
+            font-size: 1rem;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .actions a {
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn {
+            margin-top: 8px;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 22px;
+            background: #79ff2d;
+            color: #0b1220;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 12px 24px rgba(121, 255, 45, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 28px rgba(121, 255, 45, 0.35);
+        }
+
+        .status {
+            min-height: 22px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #e11d48;
+        }
+
+        @media (max-width: 900px) {
+            .shell {
+                grid-template-columns: 1fr;
+            }
+
+            .left {
+                min-height: 240px;
+            }
+
+            .right {
+                padding: 36px 28px 42px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <section class="left">
+            <div>
+                <h1>Welcome</h1>
+                <div class="tagline">MedicDosth Care login portal</div>
+                <div class="logo" aria-hidden="true">
+                    <img src="icons/Capture2(1).png" alt="MedicDosth Care logo">
+                </div>
+                <div class="device" aria-hidden="true">
+                    <div class="icon"><i class="fas fa-pills"></i></div>
+                    <div class="lines">
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <div class="intro">Introducing the best medic based website</div>
+                <div class="wave" aria-label="Try it live long">
+                    <span style="--i: 0">T</span>
+                    <span style="--i: 1">r</span>
+                    <span style="--i: 2">y</span>
+                    <span style="--i: 3">&nbsp;</span>
+                    <span style="--i: 4">i</span>
+                    <span style="--i: 5">t</span>
+                    <span style="--i: 6">&nbsp;</span>
+                    <span style="--i: 7">l</span>
+                    <span style="--i: 8">i</span>
+                    <span style="--i: 9">v</span>
+                    <span style="--i: 10">e</span>
+                    <span style="--i: 11">&nbsp;</span>
+                    <span style="--i: 12">l</span>
+                    <span style="--i: 13">o</span>
+                    <span style="--i: 14">n</span>
+                    <span style="--i: 15">g</span>
+                </div>
+            </footer>
+        </section>
+        <section class="right">
+            <h2>LOGIN</h2>
+            <p>Access your care dashboard and reminders</p>
+            <label class="field">
+                <span><i class="fas fa-user"></i></span>
+                <input id="u" type="text" placeholder="Username" autocomplete="username">
+            </label>
+            <label class="field">
+                <span><i class="fas fa-lock"></i></span>
+                <input id="p" type="password" placeholder="Password" autocomplete="current-password">
+            </label>
+            <div class="actions">
+                <span>Need help?</span>
+                <a href="signup.html">Create account</a>
+            </div>
+            <button class="btn" onclick="login()">Login</button>
+            <div class="status" id="status"></div>
+        </section>
+    </main>
+
+    <script>
+        async function login() {
+            const status = document.getElementById('status');
+            const username = document.getElementById('u');
+            const password = document.getElementById('p');
+            status.textContent = '';
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: username.value, password: password.value })
+                });
+                const msg = await res.text();
+                if (res.ok) {
+                    status.textContent = msg || 'Login successful';
+                    window.location.href = 'dashboard.html';
+                    return;
+                }
+                status.textContent = msg || 'Login failed';
+            } catch (err) {
+                status.textContent = err.message || 'Login failed';
+            }
+        }
+    </script>
+</body>
+</html>

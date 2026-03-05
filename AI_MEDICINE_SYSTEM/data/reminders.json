@@ -1,0 +1,31 @@
+{
+  "reminders": [],
+  "caretaker": {
+    "name": "sfhg",
+    "email": null,
+    "phone": "12345678",
+    "updatedAt": "2026-02-17T13:18:06.054Z"
+  },
+  "notifications": [
+    {
+      "reminderId": "1772458178496-07sqpj",
+      "medicineName": "doolo",
+      "scheduledTime": "19:00",
+      "detectedAt": "2026-03-02T13:45:28.454Z",
+      "caretaker": {
+        "name": "sfhg",
+        "email": null,
+        "phone": "12345678",
+        "updatedAt": "2026-02-17T13:18:06.054Z"
+      },
+      "type": "missed",
+      "channels": [
+        {
+          "channel": "sms",
+          "status": "skipped",
+          "reason": "Twilio not configured"
+        }
+      ]
+    }
+  ]
+}
