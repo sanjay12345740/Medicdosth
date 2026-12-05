@@ -470,12 +470,26 @@ async function searchMedicinesFromFDA(query) {
 
 function formatDrugData(drug) {
     const openfda = drug.openfda || {};
+    const brandNames = openfda.brand_name || [];
+    const genericNames = openfda.generic_name || [];
+    const activeIngredients = openfda.active_ingredient || [];
+    const substanceNames = openfda.substance_name || [];
+    const medicineName =
+        brandNames.find(name => typeof name === 'string' && name.trim()) ||
+        genericNames.find(name => typeof name === 'string' && name.trim()) ||
+        activeIngredients.find(name => typeof name === 'string' && name.trim()) ||
+        substanceNames.find(name => typeof name === 'string' && name.trim()) ||
+        'Unknown medicine';
     
     return {
         // Basic Information
-        brand_names: openfda.brand_name || [],
-        generic_names: openfda.generic_name || [],
-        active_ingredients: openfda.active_ingredient || [],
+        name: medicineName,
+        medicine: medicineName,
+        genericName: genericNames[0] || medicineName,
+        brand_names: brandNames,
+        generic_names: genericNames,
+        active_ingredients: activeIngredients,
+        substance_name: substanceNames,
         manufacturer: openfda.manufacturer_name || [],
         
         // Identifiers
@@ -555,14 +569,19 @@ async function recommendMedicines(symptomsText) {
         
         if (!response.data.results) return [];
         
-        return response.data.results.map(drug => ({
-            medicine: drug.openfda?.brand_name?.[0] || drug.openfda?.generic_name?.[0] || 'Unknown',
-            generic_names: drug.openfda?.generic_name || [],
+        return response.data.results.map(drug => {
+            const formatted = formatDrugData(drug);
+            return {
+            medicine: formatted.name,
+            name: formatted.name,
+            generic_names: formatted.generic_names,
+            genericName: formatted.genericName,
             indications: extractArray(drug.indications_and_usage).slice(0, 1),
             dosage: extractArray(drug.dosage_and_administration).slice(0, 1),
             warnings: extractArray(drug.warnings).slice(0, 1),
             confidence: 85 + Math.random() * 15
-        }));
+            };
+        }).filter(item => item.medicine && item.medicine !== 'Unknown medicine');
         
     } catch (error) {
         console.error('Recommendation error:', error.message);

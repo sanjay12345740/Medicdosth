@@ -743,7 +743,7 @@
                     <div class="result-card">
                         <div class="medicine-header">
                             <div>
-                                <div class="medicine-name">${idx + 1}. ${medicine.brand_names?.[0] || 'Unknown'}</div>
+                                <div class="medicine-name">${idx + 1}. ${escapeHtml(medicine.name || medicine.brand_names?.[0] || medicine.generic_names?.[0] || medicine.active_ingredients?.[0] || medicine.substance_name?.[0] || 'Unknown medicine')}</div>
                                 <div style="color: #666; font-size: 0.9rem; margin-top: 0.3rem;">
                                     <i class="fas fa-flask"></i> Generic: ${medicine.generic_names?.[0] || 'N/A'}
                                 </div>
